@@ -1,0 +1,19 @@
+{
+  "collector": {
+    "name": "meridian",
+    "display_name": "Meridian",
+    "city": "Singapore",
+    "region": "Singapore",
+    "country_code": "SG",
+    "country_name": "Singapore",
+    "lat": 1.3521,
+    "lon": 103.8198,
+    "ip": "127.0.0.1",
+    "public_ip": null,
+    "provider": "Your provider",
+    "public_org": "",
+    "geo_source": "manual",
+    "geo_checked_at": null
+  },
+  "nodes": {}
+}

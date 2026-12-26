@@ -1,0 +1,14 @@
+services:
+  meridian:
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${MERIDIAN_PORT:-8799}:8799"
+    environment:
+      MERIDIAN_ADMIN_PASSWORD: ${MERIDIAN_ADMIN_PASSWORD:?Set MERIDIAN_ADMIN_PASSWORD in .env first}
+      MERIDIAN_COOKIE_SECURE: ${MERIDIAN_COOKIE_SECURE:-0}
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      - ./ssh:/app/ssh:ro

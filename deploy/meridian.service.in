@@ -1,0 +1,36 @@
+[Unit]
+Description=Meridian server operations dashboard
+Documentation=file:@INSTALL_DIR@/README.md
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+User=@SERVICE_USER@
+Group=@SERVICE_GROUP@
+WorkingDirectory=@INSTALL_DIR@
+Environment=PYTHONUNBUFFERED=1
+Environment=MERIDIAN_HOST=@HOST@
+Environment=MERIDIAN_PORT=@PORT@
+Environment=MERIDIAN_DATA_DIR=@DATA_DIR@
+EnvironmentFile=-/etc/meridian.env
+ExecStart=@PYTHON@ @INSTALL_DIR@/app.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=12
+UMask=0027
+
+# Keep the service read-mostly. Only its local data directory is writable.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=@DATA_DIR@
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

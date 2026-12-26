@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "ssh_bin": "ssh",
+  "ssh_keyscan_bin": "ssh-keyscan",
+  "identity_file": "",
+  "known_hosts_file": "",
+  "connect_timeout_seconds": 8,
+  "command_timeout_seconds": 15,
+  "control_path": "",
+  "control_persist_seconds": 0,
+  "nodes": {}
+}
